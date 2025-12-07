@@ -1,0 +1,5 @@
+{
+  "name": "Interaktiver Zahlenstrahl",
+  "description": "Ein moderner, interaktiver Zahlenstrahl von 1 bis 1.000.000 mit dynamischer Schrittweite und intelligenter Suche.",
+  "requestFramePermissions": []
+}
