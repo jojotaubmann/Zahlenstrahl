@@ -5,8 +5,39 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Interaktiver Zahlenstrahl</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="./index.css" />
     <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+      /* Custom scrollbar hiding for cleaner UI */
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      body {
+        background-color: #e0f2fe; /* Sky 100 */
+        color: #1e293b; /* Slate 800 */
+      }
+      
+      @keyframes walk {
+        0% { transform: rotate(-20deg); }
+        100% { transform: rotate(20deg); }
+      }
+      
+      .leg {
+        transform-box: fill-box;
+        transform-origin: top center;
+      }
+
+      .animate-walk-1 {
+        animation: walk 0.4s infinite alternate ease-in-out;
+      }
+      
+      .animate-walk-2 {
+        animation: walk 0.4s infinite alternate-reverse ease-in-out;
+      }
+    </style>
     <script type="importmap">
 {
   "imports": {
@@ -19,23 +50,6 @@
   }
 }
 </script>
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            animation: {
-              'hop': 'hop 0.2s infinite alternate',
-            },
-            keyframes: {
-              hop: {
-                '0%': { transform: 'translateY(0)' },
-                '100%': { transform: 'translateY(-10px)' },
-              }
-            }
-          }
-        }
-      }
-    </script>
   </head>
   <body>
     <div id="root"></div>
